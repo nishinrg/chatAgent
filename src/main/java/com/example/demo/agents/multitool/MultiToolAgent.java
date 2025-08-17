@@ -92,30 +92,4 @@ public class MultiToolAgent {
         }
     }
 
-    public static void main(String[] args) throws Exception {
-        InMemoryRunner runner = new InMemoryRunner(ROOT_AGENT);
-
-        Session session =
-            runner
-                .sessionService()
-                .createSession(NAME, USER_ID)
-                .blockingGet();
-
-        try (Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8)) {
-            while (true) {
-                System.out.print("\nYou > ");
-                String userInput = scanner.nextLine();
-
-                if ("quit".equalsIgnoreCase(userInput)) {
-                    break;
-                }
-
-                Content userMsg = Content.fromParts(Part.fromText(userInput));
-                Flowable<Event> events = runner.runAsync(USER_ID, session.id(), userMsg);
-
-                System.out.print("\nAgent > ");
-                events.blockingForEach(event -> System.out.println(event.stringifyContent()));
-            }
-        }
-    }
 }
